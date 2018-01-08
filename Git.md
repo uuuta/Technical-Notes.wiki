@@ -1,0 +1,83 @@
+# Git関連の覚書き
+
+origin/master
+リモートリポジトリ「origin」のブランチ「master」の位置を表しています。
+origin/HEAD
+リモートリポジトリ「origin」をクローンした時にダウンロードされるコミットの位置を表しています。
+通常「origin/master」と同じ位置を指します。
+master
+ローカルリポジトリのブランチ「master」の位置を表しています。
+
+
+
+競合した時にコミット履歴はどうなる？
+
+プッシュした時はコミット履歴全て？
+
+ローカルでは差分管理だっけ？
+
+クローンはリポジトリ指定？全てのブランチがダウンロードされる？
+
+HEAD
+
+FETCH HEAD
+
+STASHするときの順番（stash ⇒ check outかな？）
+
+
+    fast-forward marge ：競合ない場合、ブランチ残らない
+non-fast-forward marge ：競合ある場合、ブランチ残る
+
+
+marge   AをBにマージ（合流）
+rebase  AをベースにしていたBをCをベースにする（Cを取り込む）
+
+
+checkoutはブランチの切り替え
+切り替える時に差分をキャッシュするのがスタッシュ
+
+
+git reset --hard HEAD~ コミット消す
+
+pushする時の条件
+
+
+・コミットをまとめる二つの方法
+rebase -i：同一ブランチ上でコミットをまとめる
+squash   ：マージするときにコミットをひとつに纏める
+
+ローカルでは、commit --amendを常に使ってると楽かも
+
+
+revertは直前のコミットを打ち消すコミットの時に便利かな
+
+
+clone fork（サーバーサイドにおけるクローン）
+
+# Git管理対象外にする方法
+
+## .gitignore自身
+
+.git/info/excludeに無視したいファイルを追記する。
+
+```
+# git ls-files --others --exclude-from=.git/info/exclude
+# Lines that start with '#' are comments.
+# For a project mostly in C, the following would be a good set of
+# exclude patterns (uncomment them if you want to use them):
+# *.[oa]
+# *~
+.gitignore
+```
+
+## .gitignore以外のファイル
+
+.gitignoreに記載すれば良いでしょう。
+
+# 参考サイト
+
+https://git-scm.com/book/ja/v2/Git-%E3%81%AE%E3%81%95%E3%81%BE%E3%81%96%E3%81%BE%E3%81%AA%E3%83%84%E3%83%BC%E3%83%AB-%E3%83%AA%E3%82%BB%E3%83%83%E3%83%88%E3%82%B3%E3%83%9E%E3%83%B3%E3%83%89%E8%A9%B3%E8%AA%AC#_%E3%83%81%E3%82%A7%E3%83%83%E3%82%AF%E3%82%A2%E3%82%A6%E3%83%88%E3%81%A8%E3%81%AE%E9%81%95%E3%81%84
+
+http://kray.jp/blog/git-pull-rebase/
+
+https://qiita.com/yanutetsu/items/bdafe41594327a422b00

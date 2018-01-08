@@ -1,0 +1,269 @@
+## one-liner
+- JSON文字列整形
+  ```shell
+  echo '{"key1": "value1", "key2": {"key3": "value3"}}' | python -m json.tool
+  ```
+- コマンド一覧表示（Bashで使える）  
+  ```shell
+  for x in ${PATH//:/ }; do ls -1 $x; done | sort | uniq
+  ```
+- SSHでパイプしつつデータ転送する
+  ```shell
+  # file.txtを転送
+  cat file.txt | ssh@host " cat > /tmp/file.txt"
+
+  # 「DBデータをダンプしつつ転送」みたいな
+  dump hogedb | ssh@host " cat > /tmp/dumpfile.txt"
+  ```
+- findでファイル検索してヒットしたファイルからgrepする
+  ```shell
+  find . -type f -name "*.xml" | xargs grep "port"
+  ```
+
+
+## コマンド備忘録
+### パッケージ管理
+- インストール一覧
+  - バージョンまで含めたインストール済みパッケージを確認<br>
+    qオプションを付けるとRPMデータベースに対して検索する。
+    ```shell
+    rpm -qa | grep xxx
+    ```
+  - パッケージの単純名とバージョンとインストールの状態を確認
+    ```shell
+    yum list [all/available/installed/updates] | grep xxx
+    ```
+- パッケージ情報
+  - パッケージ内のファイル一覧を確認<br>
+    qオプションを付けるとRPMデータベースに対して検索する。
+    ```shell
+    rpm -ql [パッケージ名]
+    ```
+  - パッケージの詳細表示<br>
+    ```shell
+    yum info [パッケージ名※正式名称]
+    ```
+  - パッケージ検索
+    ```shell
+    yum search [パッケージ名※キーワードでOK]
+    ```
+
+
+### プロセス操作
+- バックグラウンド含め、実行中のすべてのプロセスを表示
+  ```shell
+  ps aux
+  ps aux | grep プロセス名 # おすすめ
+  ```
+- プロセスツリー表示
+  ```shell
+  pstree -ap
+  ```
+- すべてのサービスの状態を表示
+  ```shell
+  service --status-all # CentOS7以降はsysctlを使うと思う
+  ```
+- 指定サービスの状態を表示
+  ```shell
+  serice [サービス名] status # CentOS7以降はsysctlを使うと思う
+  ```
+- サービスのランレベルを一覧表示
+  ```shell
+  chkconfig --list
+  ```
+- ファイルを使っているプロセスを調べる
+  ```shell
+  lsof /var/log/system.log # /var/log/system.logを開いているプロセスを調べる
+  ```
+- ファイルを使っているプロセスを調べる
+  ```shell
+  lsof /var/log/system.log # /var/log/system.logを開いているプロセスを調べる
+  ```
+- ポートを使っているプロセスを調べる
+  ```shell
+  lsof -i:80,443 # 80,443を開いているプロセスを調べる
+  ```
+
+### ネットワーク
+#### ポートの状態表示
+- 接続待ち状態のポートを表示
+  ```shell
+  netstat -antu
+  ```
+- 通信が確立しているTCPポートの状態を表示
+  ```shell
+  netstat -t
+  ```
+- ポートの状態表示
+  ```shell
+  iptables -L -n --line-number
+  ```
+#### ポートの解放
+- 80ポート解放
+  ```shell
+  iptables -I INPUT -p tcp -m tcp --dport 80 --syn -j ACCEPT
+  service iptables save # 設定保存後、
+  service iptables restart # リスタート
+  ```
+
+### ディスク使用量の確認
+- ディスク全体の使用状況
+  ```shell
+  df -h -H
+  ```
+- ルートディレクトリの各ディレクトリのディスクの利用状況
+  ```shell
+  du -sh /* | sort -n # 昇順
+  ```
+- /var以下の100M以上のファイルを表示
+  ```shell
+  find /var -size +100M -exec ls -lh {} \;
+  ```
+
+### ファイル表示・検索・操作
+- find（標準エラー捨てる）
+  ```
+  find / -name {filename} 2>/dev/null
+  ```
+- ls（再帰とサイズ表示）
+  ```
+  ls -ltr{R}{h} ⇒R:再帰的、h:サイズ単位表示
+  ```
+
+### cURL
+  TODO
+
+### wget（http経由でファイルをダウンロードする）
+  TODO
+
+### ファイル転送
+- scp<br>
+  TODO
+
+### 環境変数
+#### 一覧表示
+  - printenv<br>
+    現在有効な環境変数の一覧を表示
+  - env<br>
+    現在有効な環境変数の一覧が表示
+  - export -p<br>
+    exportされている環境変数の一覧が表示
+#### 個別表示
+  - echo $環境変数名
+#### 環境変数の追加
+  - export 変数名="値"
+#### 環境変数の削除
+  - env -u 変数名
+  - export -n 変数名<br>
+    exportされている環境変数を削除
+
+
+## ディストリビューションのバージョン確認
+- CentOS / RedHat Enterprise  
+  ```shell
+  $ cat /etc/redhat-release 
+  CentOS release 6.7 (Final)
+  ```
+- Ubuntu  
+  ```shell
+  $ cat /etc/lsb-release 
+  DISTRIB_ID=Ubuntu
+  DISTRIB_RELEASE=12.04
+  DISTRIB_CODENAME=precise
+  DISTRIB_DESCRIPTION="Ubuntu 12.04 LTS"
+  ```
+- Debian  
+  ```shell
+  $ cat /etc/debian_version
+  4.0
+  ```
+- Fedore  
+  ```shell
+  $ cat /etc/fedora-release
+  ```
+- Linux Kernel
+  ```shell
+  $ uname -a
+  ```
+
+
+## クーロン
+### 設定方法
+  以下の三つがある。
+  1. 「crontab -e」で設定する。<br>
+    /var/spool/cron/配下にユーザー毎にファイルができる。
+  2. 「/etc/crontab」を編集する。<br>
+    ルート権限が必要
+  3. 「/etc/cron.d/配下」にファイルを作成する。<br>
+    2と同じフォーマット。<br>
+    ルート権限が必要だが、アプリケーション毎にファイルを分割できるため、整理がし易い。
+
+### 設定の確認
+  - crontab -l<br>
+    自分が登録したものだけ一覧表示
+  - cat /var/spool/cron/*<br>
+    直接設定を参照してシステム内の一覧を参照<br>
+    /var/spool/cron/配下にはユーザー毎にcrontabコマンドで設定したファイルが有る
+
+
+## vi チートシート
+```text
+■行数表示
+・コマンドモードでset number(nu)⇔set nonumber(nonu)
+
+■移動
+・gg 先頭行
+・G  最終行
+・$  行末
+・0  行頭
+・w  1語進める[n有効]
+・b  1語戻す[n有効]
+・Ctr-d 1/2画面下へ
+・Ctr-u 1/2画面上へ
+
+■検索
+・/文字列(Enter要) 文字列検索
+・n 次の検索文字列へ
+・N 前の検索文字列へ
+
+■C&P
+・yy 行コピー
+・[n]y n行コピー
+・p 上に貼り付け
+・P 下に貼り付け
+
+■削除
+・dd 行削除
+・Shift d 行末まで削除
+
+■元に戻す
+・u
+```
+
+
+## .bash_profileと.bashrc
+### 概要
+ユーザがLinuxにログインすると、ホームディレクトリにある.bash_profileと.bashrcが実行されるようになっている。<br>
+ユーザは、これらの中に環境変数やコマンドのエイリアスの設定を自由に追加でる。
+
+### 違い
+- .bash_profile：ログイン時に一回だけ実行される
+- .bashrc      ：シェルを実行する度に実行される
+<br>
+※Linuxデスクトップ環境では、テスクトップ上で新しいコマンド端末を開いた際は.bashrcのみが実行される。
+
+### .bash_profileや.bashrcの大元
+.bash_profileや.bashrcの大元は/etc/skelにある。<br>
+つまり、useraddコマンドでユーザを作成すると、このディレクトリ内のファイルがサブディレクトリを含めて、作成したユーザのホームディレクトリにコピーされる。
+
+```shell
+$ ls -la /etc/skel/
+合計 36
+drwxr-xr-x.   4 root root  4096  5月  9 20:21 2014 .
+drwxr-xr-x. 114 root root 12288  6月 12 13:50 2014 ..
+-rw-r--r--    1 root root    18  7月 18 22:19 2013 .bash_logout
+-rw-r--r--    1 root root   176  7月 18 22:19 2013 .bash_profile
+-rw-r--r--    1 root root   124  7月 18 22:19 2013 .bashrc
+```
+
+すべてのユーザのホームディレクトリに共通に配布したいファイルがある場合は、事前に/etc/skel内においておくと良い。
