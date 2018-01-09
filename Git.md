@@ -81,3 +81,5 @@ https://git-scm.com/book/ja/v2/Git-%E3%81%AE%E3%81%95%E3%81%BE%E3%81%96%E3%81%BE
 http://kray.jp/blog/git-pull-rebase/
 
 https://qiita.com/yanutetsu/items/bdafe41594327a422b00
+
+https://gist.github.com/yatemmma/6486028
