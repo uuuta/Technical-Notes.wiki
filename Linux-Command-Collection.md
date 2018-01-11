@@ -52,7 +52,6 @@
     yum search [パッケージ名※キーワードでOK]
     ```
 
-
 ### プロセス操作
 - バックグラウンド含め、実行中のすべてのプロセスを表示
   ```shell
@@ -133,6 +132,27 @@
   ```
   ls -ltr{R}{h} ⇒R:再帰的、h:サイズ単位表示
   ```
+
+### 圧縮・解凍
+- tar.gz
+  - 圧縮<br>
+    `tar -zcvf xxxx.tar.gz directory`
+  - 解凍<br>
+    `tar -zxvf xxxx.tar.gz`
+  - 中身リスト表示<br>
+    `tar -tvzf xxxx.tar.gz`
+
+- tar
+  - 圧縮<br>
+    `tar -cvf xxxx.tar directory`
+  - 解凍<br>
+    `tar -xvf xxxx.tar`
+
+- zip
+  - 圧縮<br>
+    `zip -r xxxx.zip directory`
+  - 解凍<br>
+    `unzip xxxx.zip`
 
 ### cURL
   TODO
