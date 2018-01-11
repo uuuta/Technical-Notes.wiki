@@ -19,7 +19,11 @@
   ```shell
   find . -type f -name "*.xml" | xargs grep "port"
   ```
-
+- ログアウトした後もコマンドを実行し続ける
+  ```shell
+  # commandを引数argsでバックグラウンド実行し、標準出力をnohup_out.logに、標準エラーをnohup_error.logに出力する
+  nohup {command} {args} > nohup_out.log 2> nohup_error.log &
+  ```
 
 ## コマンド備忘録
 ### パッケージ管理
