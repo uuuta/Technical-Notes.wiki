@@ -54,6 +54,23 @@ revertは直前のコミットを打ち消すコミットの時に便利かな
 
 clone fork（サーバーサイドにおけるクローン）
 
+# よく使う
+- git pull --rebase origin develop
+- git fetch --prune ( git fetch -p ):削除されたリモートブランチをローカルに適用する
+- git branch -vv:ブランチがリモートのどこをトラッキングしているか
+- git branch
+- git branch -al
+- git push -u origin feature/xxxx
+- git push [reponame] [branchname]:[branch]:reponameリポジトリのbranchに、ローカルブランチのbranchnameをプッシュ
+- git push --delete origin branch_name
+- git commit --amend --no-edit
+- git checkout -b [branchname] [(reponame/) branch]
+- git stash
+- git stash list
+- git stash pop
+- git statsh clear
+
+
 # Git管理対象外にする方法
 
 ## .gitignore自身
