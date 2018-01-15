@@ -69,6 +69,9 @@ clone fork（サーバーサイドにおけるクローン）
 - git stash list
 - git stash pop
 - git statsh clear
+- git diff [branchnameA] [branchnameB]
+- git diff --name-status  [branchnameA] [branchnameB] :簡易表示
+
 
 
 # Git管理対象外にする方法
