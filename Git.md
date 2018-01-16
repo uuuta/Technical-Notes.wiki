@@ -73,6 +73,16 @@ clone fork（サーバーサイドにおけるクローン）
 - git diff --name-status  [branchnameA] [branchnameB] :簡易表示
 
 
+# ユースケース毎
+
+### 〇リモートリポジトリの内容をローカルに強制上書きする
+```git
+// 1) リモートの最新を取ってきておいて・・
+git fetch origin master
+
+// 2) ローカルのmasterを、リモート追跡のmasterに強制的に合わせる！
+git reset --hard origin/master
+```
 
 # Git管理対象外にする方法
 
