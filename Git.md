@@ -83,6 +83,32 @@ git fetch origin master
 // 2) ローカルのmasterを、リモート追跡のmasterに強制的に合わせる！
 git reset --hard origin/master
 ```
+### 〇リモートリポジトリのブランチをチェックアウトして切り替える
+```
+git checkout -b [branchname] [(reponame/) branch]
+```
+
+### 〇変更を破棄して強制的にブランチを切り替える
+```
+git checkout -f [branchname]
+```
+
+### 〇リモートリポジトリの変更を全て取得（ローカルのリモートトラッキングブランチに反映）
+```
+git fetch --all
+```
+
+### 〇全ての変更をなかったことにする（直前のコミット状態に戻す）
+
+```
+git reset --hard HEAD
+```
+
+## 〇特定のファイルのみなかったことにする（直前のコミット状態に戻す）
+
+```
+git checkout HEAD [filename]
+```
 
 # Git管理対象外にする方法
 
