@@ -169,6 +169,10 @@
   - 解凍<br>
     `unzip xxxx.zip`
 
+### シンボリックリンク
+- ln<br>
+  `ln -nfs [リンク元パス] [リンクの名前]`
+
 ### cURL
   TODO
 
