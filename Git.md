@@ -74,9 +74,14 @@ clone fork（サーバーサイドにおけるクローン）
 
 
 # ユースケース毎
-### 〇ブランチを作成（ローカルに）＆切り替え
+### 〇ブランチを作成（ローカルに）＆切り替え＆リモートにPush
 ```git
-git checkout -b [branchname] [(reponame/) branch]
+// 1)ローカルにdevelop branch作成して切り替え
+git checkout -b develop
+// 2)develop branchをpush
+git push origin develop
+// 3)ローカルのdevelopとorigin/developの紐づけ（リモートトラッキングの設定）
+git branch -u origin/develop
 ```
 ### 〇リモートリポジトリの内容をローカルに強制上書きする
 ```git
