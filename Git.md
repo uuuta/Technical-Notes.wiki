@@ -78,10 +78,8 @@ clone fork（サーバーサイドにおけるクローン）
 ```git
 // 1)ローカルにdevelop branch作成して切り替え
 git checkout -b develop
-// 2)develop branchをpush
-git push origin develop
-// 3)ローカルのdevelopとorigin/developの紐づけ（リモートトラッキングの設定）
-git branch -u origin/develop
+// 2)develop branchをpushして、origin/developの紐づけ（リモートトラッキングの設定）
+git push -u origin develop
 ```
 ### 〇リモートリポジトリの内容をローカルに強制上書きする
 ```git
