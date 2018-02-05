@@ -89,7 +89,7 @@ git fetch origin master
 // 2) ローカルのmasterを、リモート追跡のmasterに強制的に合わせる！
 git reset --hard origin/master
 ```
-### 〇リモートリポジトリのブランチをチェックアウト後、ローカルのブランチを切り替える
+### 〇リモートリポジトリのブランチをチェックアウト後、ローカルのブランチも切り替える
 ```
 git checkout -b [branchname] [(reponame/) branch]
 ```
