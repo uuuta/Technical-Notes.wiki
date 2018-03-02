@@ -71,7 +71,7 @@ clone fork（サーバーサイドにおけるクローン）
 - git statsh clear
 - git diff [branchnameA] [branchnameB]
 - git diff --name-status  [branchnameA] [branchnameB] :簡易表示
-
+- git push repo_name local_branch:other_remote_branch
 
 # ユースケース毎
 ### 〇クロースする時にブランチを指定する
