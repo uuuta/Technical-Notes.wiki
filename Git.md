@@ -1,58 +1,10 @@
 # Git関連の覚書き
 
-origin/master
-リモートリポジトリ「origin」のブランチ「master」の位置を表しています。
-origin/HEAD
-リモートリポジトリ「origin」をクローンした時にダウンロードされるコミットの位置を表しています。
-通常「origin/master」と同じ位置を指します。
-master
-ローカルリポジトリのブランチ「master」の位置を表しています。
+### 基本
+- origin/master: リモートリポジトリ「origin」のブランチ「master」を示す
+- origin/HEAD: cloneした時にデフォルトでcheckoutされるブランチを示す（デフォルトはmaster）
+- clone fork:サーバーサイドにおけるクローン
 
-
-
-競合した時にコミット履歴はどうなる？
-
-プッシュした時はコミット履歴全て？
-
-ローカルでは差分管理だっけ？
-
-クローンはリポジトリ指定？全てのブランチがダウンロードされる？
-
-HEAD
-
-FETCH HEAD
-
-STASHするときの順番（stash ⇒ check outかな？）
-
-
-    fast-forward marge ：競合ない場合、ブランチ残らない
-non-fast-forward marge ：競合ある場合、ブランチ残る
-
-
-marge   AをBにマージ（合流）
-rebase  AをベースにしていたBをCをベースにする（Cを取り込む）
-
-
-checkoutはブランチの切り替え
-切り替える時に差分をキャッシュするのがスタッシュ
-
-
-git reset --hard HEAD~ コミット消す
-
-pushする時の条件
-
-
-・コミットをまとめる二つの方法
-rebase -i：同一ブランチ上でコミットをまとめる
-squash   ：マージするときにコミットをひとつに纏める
-
-ローカルでは、commit --amendを常に使ってると楽かも
-
-
-revertは直前のコミットを打ち消すコミットの時に便利かな
-
-
-clone fork（サーバーサイドにおけるクローン）
 
 # よく使う
 - git pull --rebase origin develop
@@ -73,29 +25,25 @@ clone fork（サーバーサイドにおけるクローン）
 - git diff --name-status  [branchnameA] [branchnameB] :簡易表示
 - git push repo_name local_branch:other_remote_branch
 
-# ユースケース毎
-### 〇クロースする時にブランチを指定する
-```git
-git clone -b [branchname] [https://リポジトリのアドレス]
-```
-### 〇ブランチを作成（ローカルに）＆切り替え＆リモートにPush
-```git
-// 1)ローカルにdevelop branch作成して切り替え
-git checkout -b develop
-// 2)develop branchをpushして、origin/developの紐づけ（リモートトラッキングの設定）
-git push -u origin develop
-```
-### 〇リモートリポジトリの内容をローカルに強制上書きする
-```git
-// 1) リモートの最新を取ってきておいて・・
-git fetch origin master
 
-// 2) ローカルのmasterを、リモート追跡のmasterに強制的に合わせる！
-git reset --hard origin/master
+# ユースケース毎
+## クローン
+### 〇クローンする時にチェックアウトするブランチを指定する
+```git
+git clone -b [branchname] [https://リポジトリのURL]
 ```
-### 〇リモートリポジトリのブランチをチェックアウト後、ローカルのブランチも切り替える
+
+## ローカル
+### 〇ローカルにブランチを作成して＆切り替え
+```git
+git checkout -b develop    # -bでdevelopブランチをローカルに作成して切り替える
 ```
-git checkout -b [branchname] [(reponame/) branch]
+
+### 〇前回のコミットと合わせて再コミット
+```git
+git commit --amend
+git commit --amend -m "overwite commit message" # -mで一行メッセージ更新
+git commit --amend --no-edit # --no-editでコミットメッセージ修正しない（前回と同じ）
 ```
 
 ### 〇変更を破棄して強制的にブランチを切り替える
@@ -103,35 +51,102 @@ git checkout -b [branchname] [(reponame/) branch]
 git checkout -f [branchname]
 ```
 
-### 〇リモートリポジトリの変更を全て取得（ローカルのリモートトラッキングブランチに反映）
-```
-git fetch --all
-```
-
 ### 〇全ての変更をなかったことにする（直前のコミット状態に戻す）
-
 ```
 git reset --hard HEAD
 ```
 
 ### 〇特定のファイルのみなかったことにする（直前のコミット状態に戻す）
-
 ```
 git checkout HEAD [filename]
 ```
 
+### 〇developの変更内容を取り込む（マージ）
+```
+// developをtarget-local-branchに取り込む
+git fetch origin develop           # developを最新化
+git checkout [target-local-branch] #
+git merge origin develop           # developの変更内容をtarget-local-branchにマージ
+```
+
+### 〇developの変更内容を取り込む（リベース）
+```
+// developをfetchして最新化後に、origin/developをベースにリベース
+git checkout [target-local-branch] #
+git pull --rebase origin develop   # fetch & rebase 
+```
+
 ### 〇git mergeする前にコンフリクトを確認する（dry-run）
 ```
-実際にマージを、安全に、行ってみることでコンフリクト発生を調べる。
-git merge --no-commit <branch>: 現在のブランチに指定ブランチをマージしステージングを行うが、コミットはしない。
-git merge --abort: マージを取り消し、マージ前の状態にステージングと作業ディレクトリを戻す。
+# developにfeature-xxxをマージする前にコンフリクト有無を調べる
+git checkout devleop               # developに切り替え
+git merge feature-xxx --no-commit  # マージしてステージングを行うが、コミットはしない
+git status                         # 変更内容を確認できる
+git merge --abort                  # マージを取り消し、マージ前の状態に戻す
 ```
+
+### 〇パッチの作成
+```
+# feature-xxxをdevelopに取り込む場合の例
+git checkout feature-xxx
+git format-patch develop --stdout > feature-xxx.patch
+```
+
+### 〇パッチの適用
+```
+# feature-xxxをdevelopに取り込む場合の例
+git checkout develop
+git apply feature-xxx.patch --check # --checkでコンフリクトの有無を事前に確認できる
+git apply feature-xxx.patch
+```
+
+### 〇TODO squashとrebaseを追記
+
+## リモート
+### 〇リモートリポジトリの変更を全て取得（ローカルのリモートトラッキングブランチに反映）
+```
+git fetch [リモートリポジトリ名 デフォルトはorigin] --all
+```
+
+### 〇リモートリポジトリのブランチをベースにローカルのブランチ作成して切り替える
+```
+git checkout -b [local-branch-name] [repo-name/branch]
+```
+
+### 〇リモートトラッキングブランチを指定してpush
+```git
+// upstreamを指定する
+git push -u origin develop # -uでorigin/developの紐づけ（リモートトラッキングの設定）
+```
+
+### 〇リモートリポジトリの追加と削除（複数のリポジトリを使う時）
+```git
+git remote add [rpo-name] [URL] # 追加 githubの例 git@github.com:your-account/repository-name.git
+git remote                      # 確認
+git remote rm [repo-name]       # 削除
+```
+
+### 〇リモートリポジトリを指定してpush
+```git
+// other-remote-branchが存在すれば更新、なければ新規作成
+git push [repo-name] [local-branch]:[other-remote-branch] # ":" を忘れないように注意
+```
+
+### 〇リモートリポジトリの内容をローカルに強制上書きする
+```git
+git fetch origin develop        # リモートの最新を取得
+git reset --hard origin/develop # 強制的にリセット
+```
+
 
 # Git管理対象外にする方法
 
-## .gitignore自身
+## チームで設定を共有して良い場合（共通的な設定）
+.gitignoreに記載すれば良さそう。
 
-.git/info/excludeに無視したいファイルを追記する。
+## 個別の設定
+
+.git/info/excludeに無視したいファイルを追記する
 
 ```
 # git ls-files --others --exclude-from=.git/info/exclude
@@ -140,12 +155,9 @@ git merge --abort: マージを取り消し、マージ前の状態にステー�
 # exclude patterns (uncomment them if you want to use them):
 # *.[oa]
 # *~
-.gitignore
+ignored-file.txt
 ```
 
-## .gitignore以外のファイル
-
-.gitignoreに記載すれば良いでしょう。
 
 # 参考サイト
 
