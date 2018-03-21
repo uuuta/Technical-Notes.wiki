@@ -47,22 +47,22 @@ git commit --amend --no-edit # --no-editでコミットメッセージ修正し�
 ```
 
 ### 〇変更を破棄して強制的にブランチを切り替える
-```
+```git
 git checkout -f [branchname]
 ```
 
 ### 〇全ての変更をなかったことにする（直前のコミット状態に戻す）
-```
+```git
 git reset --hard HEAD
 ```
 
 ### 〇特定のファイルのみなかったことにする（直前のコミット状態に戻す）
-```
+```git
 git checkout HEAD [filename]
 ```
 
 ### 〇developの変更内容を取り込む（マージ）
-```
+```git
 // developをtarget-local-branchに取り込む
 git fetch origin develop           # developを最新化
 git checkout [target-local-branch] #
@@ -70,14 +70,14 @@ git merge origin develop           # developの変更内容をtarget-local-branc
 ```
 
 ### 〇developの変更内容を取り込む（リベース）
-```
+```git
 // developをfetchして最新化後に、origin/developをベースにリベース
 git checkout [target-local-branch] #
 git pull --rebase origin develop   # fetch & rebase 
 ```
 
 ### 〇git mergeする前にコンフリクトを確認する（dry-run）
-```
+```git
 # developにfeature-xxxをマージする前にコンフリクト有無を調べる
 git checkout devleop               # developに切り替え
 git merge feature-xxx --no-commit  # マージしてステージングを行うが、コミットはしない
@@ -85,31 +85,39 @@ git status                         # 変更内容を確認できる
 git merge --abort                  # マージを取り消し、マージ前の状態に戻す
 ```
 
-### 〇パッチの作成
-```
+### 〇パッチの作成（format-patch）
+```git
 # feature-xxxをdevelopに取り込む場合の例
 git checkout feature-xxx
 git format-patch develop --stdout > feature-xxx.patch
 ```
 
-### 〇パッチの適用
-```
+### 〇パッチの適用（format-patch）
+```git
 # feature-xxxをdevelopに取り込む場合の例
 git checkout develop
 git apply feature-xxx.patch --check # --checkでコンフリクトの有無を事前に確認できる
 git apply feature-xxx.patch
 ```
 
+### 〇パッチの作成＆適用（diff）
+```git
+// target-fileの差分（ステージング前の修正等）
+git diff target-file > xxxx.patch  # ブランチ等のdiff結果でも良い
+patch --dry-run -p1 < xxxx.patch   # 実行結果を確認 p1はディレクト階層指定らしい
+patch -p1 < xxxx.patch             # パッチを適用
+```
+
 ### 〇TODO squashとrebaseを追記
 
 ## リモート
 ### 〇リモートリポジトリの変更を全て取得（ローカルのリモートトラッキングブランチに反映）
-```
+```git
 git fetch [リモートリポジトリ名 デフォルトはorigin] --all
 ```
 
 ### 〇リモートリポジトリのブランチをベースにローカルのブランチ作成して切り替える
-```
+```git
 git checkout -b [local-branch-name] [repo-name/branch]
 ```
 
