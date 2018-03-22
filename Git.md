@@ -36,7 +36,8 @@ git clone -b [branchname] [https://リポジトリのURL]
 ## ローカル
 ### 〇ローカルにブランチを作成して＆切り替え
 ```git
-git checkout -b develop    # -bでdevelopブランチをローカルに作成して切り替える
+git checkout master       # masterブランチを選択（ベースブランチ）
+git checkout -b develop   # -bでdevelopブランチをローカルに作成して切り替える
 ```
 
 ### 〇前回のコミットと合わせて再コミット
