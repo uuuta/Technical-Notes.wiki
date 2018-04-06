@@ -40,6 +40,11 @@ git checkout master       # masterブランチを選択（ベースブランチ�
 git checkout -b develop   # -bでdevelopブランチをローカルに作成して切り替える
 ```
 
+### 〇ローカルのブランチ名を変更する
+```git
+git branch -m [old-branch-name] [new-branch-name]
+```
+
 ### 〇前回のコミットと合わせて再コミット
 ```git
 git commit --amend
