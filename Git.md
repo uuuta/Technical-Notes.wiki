@@ -152,6 +152,12 @@ git fetch origin develop        # リモートの最新を取得
 git reset --hard origin/develop # 強制的にリセット
 ```
 
+## エクスポート
+### 〇任意のブランチをgit管理のファイルだけアーカイブする
+```git
+git checkout [任意のブランチ]
+git archive HEAD -o [ファイル名.zip] # zip or tar
+```
 
 # Git管理対象外にする方法
 
