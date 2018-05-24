@@ -109,6 +109,17 @@
   service iptables restart # リスタート
   ```
 
+#### FireWall設定
+- 9000ポート/tcpを解放
+  ```shell
+  # 恒久設定する場合は「--permanent」オプションを付ける
+  firewall-cmd --zone=public --add-port=9000/tcp
+  ```
+- ステータス確認
+  ```
+  firewall-cmd --list-all
+  ```
+
 ### ディスク使用量の確認
 - ディスク全体の使用状況
   ```shell
