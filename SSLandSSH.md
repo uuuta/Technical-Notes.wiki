@@ -399,9 +399,9 @@ SSLは任意のプロトコルをトンネリングできるが（HTTP over SSL�
 # 鍵ファイル（.ppk .pem .crt .key）
 ## 拡張子
  - ppk：PuTTYの秘密鍵格納ファイル
- - pem：SSLの鍵入れ場所。
- - crt：Certificate、つまり証明書。
- - key：公開鍵、あるいは秘密鍵。
+ - pem：単に書式が決まった格納ファイル 証明書or鍵をBASE64で保存
+ - crt：Certificate、つまり証明書
+ - key：公開鍵、あるいは秘密鍵
 
  参考<br>
  [RSA鍵、証明書のファイルフォーマットについて](https://qiita.com/kunichiko/items/12cbccaadcbf41c72735)
