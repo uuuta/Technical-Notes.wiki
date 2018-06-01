@@ -1,4 +1,4 @@
-# vsCode関連の覚書き
+# VSCode関連の覚書き
 
 ## ■settings.json
 
@@ -29,6 +29,28 @@
 
 - [Markdown All in One](https://marketplace.visualstudio.com/items?itemName=yzhang.markdown-all-in-one)  
   ショートカットやフォーマッター（右クリックメニューにある）があって良さそう。
+
+---
+
+- Excel Viewer
+- Git History
+- Git Lens
+- Japanesse Language Pack for Visual Studio Code
+- Markdown All in One
+- Markdown PDF
+- Python
+- Rainbow CSV
+- robot framework language
+- robotframework
+- XML Tools
+- YANG syntax highlighter
+- Yang VS Code Extension
+
+
+
+
+
+
 
 ---
 ## ■JavaScript
