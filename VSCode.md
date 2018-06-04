@@ -45,7 +45,7 @@
 - XML Tools
 - YANG syntax highlighter
 - Yang VS Code Extension
-
+- vscode-pandoc
 
 
 
