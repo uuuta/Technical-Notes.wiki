@@ -47,6 +47,7 @@
 - Yang VS Code Extension
 - vscode-pandoc
 - Plant UML
+- Markdown Preview Enhanced
 
 
 
