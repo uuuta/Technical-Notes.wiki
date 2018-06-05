@@ -101,7 +101,7 @@ SSH1はサーバーキー方式、SSH2はDiffie-Hellman鍵交換方式（公開�
   ```text
   C(ssh) --------------------> S1 -------------------->S2
   SK,PassPhrase                PK                      PK
-  *Argent                      *Argent
+  *Agent                       *Agent
   
   S1はArgentとしてC <--> S2間を転送するだけ。
   
@@ -109,7 +109,7 @@ SSH1はサーバーキー方式、SSH2はDiffie-Hellman鍵交換方式（公開�
   S1へパスフレーズを送らなくて良い（ターミナルで入力しなくて良い＝通信路に流れない）
   ```
 
-## ポートフォワーディング（トンネリング ～トンネルの掘方は複数ある～）
+## ポートフォワーディング（トンネリング ～トンネルの掘り方は複数ある～）
   クライアントとサーバ間における任意のTCP接続を暗号化する機能<br>
   このような機能は暗号化された通信路の中にもうひとつ別の通信路を確立するため、一般にトンネリング (tunneling) とも呼ばれている。<br>
   設定方法は複数あるが、いずれも踏み台サーバー（Proxyとも言う）が必要。
@@ -128,7 +128,7 @@ SSH1はサーバーキー方式、SSH2はDiffie-Hellman鍵交換方式（公開�
   SSH ProxyとR1、R2はファイアーウォール内にあり、SSH Proxyは外部からアクセスできることが前提。
   ```text
   L0(プロセス）とProxyがSSHで接続する。
-  この時、10022と10023をLitenして、localhost:10022に対する通信はR1に、localhost:10023に対する通信はR2へ転送する。
+  この時、10022と10023をListenして、localhost:10022に対する通信はR1に、localhost:10023に対する通信はR2へ転送する。
   
    L1 ------->10022                                +--> R1(10.10.10.1):8080
                ↓                        SSH        |
@@ -202,6 +202,30 @@ SSH1はサーバーキー方式、SSH2はDiffie-Hellman鍵交換方式（公開�
   - ssh (SSHサーバのホスト名orアドレス) -R (SSHサーバーで待ち受けるポート):(リモートサーバのアドレス):(リモートサーバで待ち受けるポート番号)<br>
     `ssh example.com -R 10022:10.10.10.1:22`
 
+## 踏み台設定（ProxyCommand）
+  proxy serverを経由（踏み台にして）してtarget serverにアクセスするのを簡略化する手順
+
+- 概要図
+  ```
+              1.2.3.4           5.6.7.8
+  client ---> proxy_server ---> target_server
+  ```
+- 設定方法  
+  図中のclientの~/.ssh/configに以下の設定をする。  
+  ProxyCommandで、ssh -W %h:%p proxy_serverでproxy_serverに接続したあとproxy_serverに接続する。
+  ```
+  Host proxy_server
+	HostName 1.2.3.4
+
+  Host target_server
+  	HostName 5.6.7.8
+  	Port 22
+  	ProxyCommand ssh -W %h:%p proxy_server
+  ```
+
+- メリット
+  - コマンドを２回実行しなくて良い
+  - 踏み台サーバー上に秘密鍵を置いたりしなくて良い
 
 ## 主要コマンド一覧
 ### ssh
