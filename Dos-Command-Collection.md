@@ -28,7 +28,7 @@
   ```
 #### ファイルの再帰検索 dir /s /b [ファイル名 | *.java]
   ```bat
-  C:\Users\uuuta>dir /s /b *.java
+  C:\Users\uuuta>dir /a-d /s /b *.java
   ```
 
 
