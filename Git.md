@@ -178,6 +178,24 @@ git archive HEAD -o [ファイル名.zip] # zip or tar
 ignored-file.txt
 ```
 
+# Gitの設定ファイル（gitconfig）
+設定ファイルにはlocal、global、systemがある。  
+local > global > systemで優先される。
+
+
+## 場所
+### local
+対象リポジトリ内の `.git/config`
+
+### global
+ログインユーザのHOMEディレクトリ配下の .gitconfig  
+つまり、`C:¥Users¥[user]¥.gitconfig`
+
+### system
+git for windowsの場合、以下。  
+`C:¥Program Files¥Git¥mingw64¥etc¥gitconfig`
+
+
 
 # 参考サイト
 
