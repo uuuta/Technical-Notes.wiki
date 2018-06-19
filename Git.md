@@ -194,7 +194,7 @@ HEAD^ - HEAD - INDEX - WorkingTree
 ```git
 git diff HEAD^..HEAD
 git difftool -d HEAD^..HEAD
-                比較
+     比較
   +------+
 HEAD^ - HEAD - INDEX - WorkingTree
 ```
