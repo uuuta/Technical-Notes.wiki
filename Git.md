@@ -159,6 +159,46 @@ git checkout [任意のブランチ]
 git archive HEAD -o [ファイル名.zip] # zip or tar
 ```
 
+## 差分表示（git diff/git difftool）
+### 〇ワーキングツリーとインデックス（add～commit前）の差分を表示
+*git add後に修正した内容を確認する時など*
+```git
+git diff
+git difftool -d
+                   比較
+                +----------+
+HEAD^ - HEAD - INDEX - WorkingTree
+```
+
+### 〇HEAD とインデックスの差分を表示
+*git commit前の内容を確認する時など*
+```git
+git diff --cachecd
+git difftool -d --cachecd
+            比較
+         +-------+
+HEAD^ - HEAD - INDEX - WorkingTree
+```
+
+### 〇HEAD とワーキングツリーの差分を表示
+*前回コミットからの差分を確認する時など*
+```git
+git diff HEAD
+git difftool -d HEAD
+                比較
+         +----------------+
+HEAD^ - HEAD - INDEX - WorkingTree
+```
+
+### 〇コミット間、ブランチ間の差分を表示。
+```git
+git diff HEAD^..HEAD
+git difftool -d HEAD^..HEAD
+                比較
+  +------+
+HEAD^ - HEAD - INDEX - WorkingTree
+```
+
 # Git管理対象外にする方法
 
 ## チームで設定を共有して良い場合（共通的な設定）
