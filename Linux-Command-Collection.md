@@ -92,6 +92,7 @@
 - 接続待ち状態のポートを表示
   ```shell
   netstat -antu
+  netstat -ltup
   ```
 - 通信が確立しているTCPポートの状態を表示
   ```shell
