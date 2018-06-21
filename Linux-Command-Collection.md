@@ -15,9 +15,9 @@
   # 「DBデータをダンプしつつ転送」みたいな
   dump hogedb | ssh@host " cat > /tmp/dumpfile.txt"
   ```
-- findでファイル検索してヒットしたファイルからgrepする
+- findでファイル検索してヒットしたファイルからgrepする（Permission Denyを非表示）
   ```shell
-  find . -type f -name "*.xml" | xargs grep "port"
+  find . -type f -name "*.xml" 2>/dev/null | xargs grep "port"
   ```
 - ログアウトした後もコマンドを実行し続ける
   ```shell
