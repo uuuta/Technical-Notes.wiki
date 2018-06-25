@@ -193,7 +193,10 @@
 
 ### ファイル転送
 - scp<br>
-  TODO
+  - リモートからローカルにコピー  
+    `scp remote-user@remote-host:/home/user/remote-copy-src.txt /local-path/copy-dest`
+  - ローカルからリモートにコピー  
+    `scp /local-path/copy-src.txt remote-user@remote-host:/home/user/remote-copy-dest/`
 
 ### 環境変数
 #### 一覧表示
