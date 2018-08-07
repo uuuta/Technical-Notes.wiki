@@ -26,9 +26,9 @@
 
 
 
-## 理論
+## 理論（くくりが違うかも）
 - Doc2Vec
-- Word2Vec
+- Word2Vec：単語を分散表現と呼ばれる低次のベクトルに変換するモデル
 - SVD
 - K-means
 - keras
