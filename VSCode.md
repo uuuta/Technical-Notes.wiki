@@ -2,8 +2,7 @@
 
 ## ■settings.json
 
-
-**推奨設定まとめ**
+### 推奨設定まとめ
 
 ``` json
 {
@@ -11,13 +10,14 @@
     "editor.minimap.enabled": false,
     // 有効な場合、ファイルを開くときに文字セット エンコードを推測します
     "files.autoGuessEncoding": true,
-    
+
     // Whether to lint Python files using flake8
     "python.linting.flake8Enabled": true
 }
 ```
 
 ---
+
 ## ■拡張機能
 
 - [Git History (git log)](https://marketplace.visualstudio.com/items?itemName=donjayamanne.githistory)  
@@ -49,20 +49,17 @@
 - Plant UML
 - Markdown Preview Enhanced
 
-
-
-
-
 ---
+
 ## ■JavaScript
 
 Node.jsを入れればデバックできる。
 
-  -  Node.js→これは普通にWinにインストール
-  -  CodeRunner→これは拡張機能
-
+- Node.js→これは普通にWinにインストール
+- CodeRunner→これは拡張機能
 - jsconfig.json  
- ```
+
+ ```json
   {
     "compilerOptions": {
         "target": "es6",
