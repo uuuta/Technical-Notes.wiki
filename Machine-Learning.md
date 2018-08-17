@@ -22,7 +22,7 @@
 
 ## 機械学習の種類
 
-![教師有り・無し分類](/images/machine_learning/machine_learning_01.jpg "教師有り・無しで分類")
+![教師有り・無し分類](/wiki/images/machine_learning/machine_learning_01.jpg "教師有り・無しで分類")
 
 ### 教師あり学習
 
