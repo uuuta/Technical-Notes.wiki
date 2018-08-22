@@ -158,6 +158,11 @@
 ## ライブラリ
 
 - numpy
+- Scipy(Science Pythonの略でサイパイ)
+- matplotlib
+- SymPy
+- Pandas
+
 - gensim
 - scikit-learn(sklearn)サイキットラーン
 
@@ -189,3 +194,4 @@ Cos類似度を使って文書を比較する際は、文章中の単語に重�
 ##  参考サイト
 
 - https://qiita.com/Hironsan/items/2466fe0f344115aff177
+- http://d.hatena.ne.jp/over80/20160221/scipy
