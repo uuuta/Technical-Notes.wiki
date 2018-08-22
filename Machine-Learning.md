@@ -157,7 +157,9 @@
 
 ## ライブラリ
 
+- numpy
 - gensim
+- scikit-learn(sklearn)サイキットラーン
 
 ### Deep Learning
 
