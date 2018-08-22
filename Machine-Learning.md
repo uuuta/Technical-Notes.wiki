@@ -195,3 +195,4 @@ Cos類似度を使って文書を比較する際は、文章中の単語に重�
 
 - https://qiita.com/Hironsan/items/2466fe0f344115aff177
 - http://d.hatena.ne.jp/over80/20160221/scipy
+- https://deepage.net/features/numpy-normalize.html
