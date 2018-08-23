@@ -19,6 +19,13 @@
   ```shell
   find . -type f -name "*.xml" 2>/dev/null | xargs grep "port"
   ```
+- findでファイル検索してヒットしたファイルを削除する
+  ```shell
+  # ファイル名が数値且つ偶数ファイル名をfindして削除する（findはパス表記の為、正規表現の先頭に.*を付与）
+  find . -type f -regextype posix-basic -regex ".*[0-9]*[02468].txt" | xargs rm -rf
+  # ファイル名が数値且つ奇数ファイル名をfindして削除する（findはパス表記の為、正規表現の先頭に.*を付与）
+  find . -type f -regextype posix-basic -regex ".*[0-9]*[13579].txt" | xargs rm -rf
+  ```
 - ログアウトした後もコマンドを実行し続ける
   ```shell
   # commandを引数argsでバックグラウンド実行し、標準出力をnohup_out.logに、標準エラーをnohup_error.logに出力する
