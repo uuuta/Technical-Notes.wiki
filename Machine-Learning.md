@@ -49,6 +49,7 @@
   Deep Learning。
 - クラスタリング（Clustering）：教師無し  
   データの類似性で自動的にグルーピングする。類似度の計算方法は、データ間の距離で評価するユークリッド距離、ベクトルの近さで評価するコサイン類似度がある。  
+  大別すると、階層型と非階層型がある（それぞれに複数の手法がある）。
   k-means法。
 - レコメンデーション（Recommendation）：教師有り／教師無し
   ユーザーの評価をもとに、好みを分析して、嗜好品を判断したり、同じような嗜好性を持つ他のユーザーが買った商品をレコメンドする。
@@ -196,3 +197,4 @@ Cos類似度を使って文書を比較する際は、文章中の単語に重�
 - https://qiita.com/Hironsan/items/2466fe0f344115aff177
 - http://d.hatena.ne.jp/over80/20160221/scipy
 - https://deepage.net/features/numpy-normalize.html
+- http://tech.nitoyon.com/ja/blog/2013/11/07/k-means/
