@@ -24,6 +24,10 @@
   # commandを引数argsでバックグラウンド実行し、標準出力をnohup_out.logに、標準エラーをnohup_error.logに出力する
   nohup {command} {args} > nohup_out.log 2> nohup_error.log &
   ```
+- ディレクトリ内のファイル数をカウント
+  ```shell
+  ls | wc -w
+  ```
 
 ## コマンド備忘録
 ### パッケージ管理
