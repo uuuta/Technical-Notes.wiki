@@ -226,6 +226,43 @@
   - export -n 変数名<br>
     exportされている環境変数を削除
 
+## ユーザー管理
+### ユーザー作成
+#### CentOS（Redhat系）
+```shell
+# user name=hoge group=ippan
+# -d [dir] ログインディレクトリを設定
+# -g [gid] グループIDを設定
+# -m ホームディレクトリを作成
+# -u [uid] ユーザーIDを設定
+useradd -d /home/hoge/login -g 123 -m -u 4567
+passwd hoge
+```
+
+#### Ubuntu
+```shell
+# useraddだとホームディレクトリが作成されないので、adduserを使う
+adduser hoge
+Adding user `hoge' ...
+Adding new group `hoge' (1002) ...
+Adding new user `hoge' (1002) with group `hoge' ...
+Creating home directory `/home/hoge' ...
+Copying files from `/etc/skel' ...
+Enter new UNIX password:  # パスワード入力
+Retype new UNIX password: # パスワード入力（確認）
+passwd: password updated successfully
+Changing the user information for user_name
+Enter the new value, or press ENTER for the default
+        Full Name []:    # Enter
+        Room Number []:  # Enter
+        Work Phone []:   # Enter
+        Home Phone []:   # Enter
+        Other []:        # Enter
+Is the information correct? [Y/n] Y  # Yes
+
+# sudo付与
+gpasswd -a hoge sudo
+```
 
 ## ディストリビューションのバージョン確認
 - CentOS / RedHat Enterprise  
