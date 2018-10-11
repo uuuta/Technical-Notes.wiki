@@ -197,7 +197,10 @@
   `ln -nfs [リンク元パス] [リンクの名前]`
 
 ### cURL
-  TODO
+- 簡単に使うなら
+  `curl -s http://xxx.xxx.xxx/abc`
+- httpsでアクセス先サーバ証明書の検証を行わない※(60)エラーを回避
+  `curl -k https://xxx.xxx.xxx/abc`
 
 ### wget（http経由でファイルをダウンロードする）
   TODO
