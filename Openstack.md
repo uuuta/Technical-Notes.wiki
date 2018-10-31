@@ -13,12 +13,27 @@
 
 ## コマンドシナリオ
 ## コマンドチートシート
+## Glance
+- イメージの作成
+```
+$ openstack image create --disk-format DISK_FORMAT --container-format bare --public --file FILEPATH IMAGE_NAME
+$ openstack image create --disk-format qcow2 --container-format bare --public --file ./centos63.qcow2 centos63-image
+```
+- イメージの一覧
+```
+$ openstack image list
+```
+- イメージの詳細
+```
+$ openstack image show IMAGE_NAME
+```
+
 ## Nova
 ## Neutron
 
 - ネットワーク内のIP割り当てを確認する（固定＆DHCP割り当ての両方）
 ```
-$ neutron port-list --network_id NETWORK-ID
-$ neutron port-list -f json --network_id NETWORK-ID
-$ neutron port-list -f csv --network_id NETWORK-ID
+$ neutron port-list --network_id NETWORK_ID
+$ neutron port-list -f json --network_id NETWORK_ID
+$ neutron port-list -f csv --network_id NETWORK_ID
 ```
