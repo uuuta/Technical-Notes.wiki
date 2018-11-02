@@ -1,39 +1,39 @@
 ## one-liner
 - JSON文字列整形
   ```shell
-  echo '{"key1": "value1", "key2": {"key3": "value3"}}' | python -m json.tool
+  $ echo '{"key1": "value1", "key2": {"key3": "value3"}}' | python -m json.tool
   ```
 - コマンド一覧表示（Bashで使える）  
   ```shell
-  for x in ${PATH//:/ }; do ls -1 $x; done | sort | uniq
+  $ for x in ${PATH//:/ }; do ls -1 $x; done | sort | uniq
   ```
 - SSHでパイプしつつデータ転送する
   ```shell
   # file.txtを転送
-  cat file.txt | ssh@host " cat > /tmp/file.txt"
+  $ cat file.txt | ssh@host " cat > /tmp/file.txt"
 
   # 「DBデータをダンプしつつ転送」みたいな
-  dump hogedb | ssh@host " cat > /tmp/dumpfile.txt"
+  $ dump hogedb | ssh@host " cat > /tmp/dumpfile.txt"
   ```
 - findでファイル検索してヒットしたファイルからgrepする（Permission Denyを非表示）
   ```shell
-  find . -type f -name "*.xml" 2>/dev/null | xargs grep "port"
+  $ find . -type f -name "*.xml" 2>/dev/null | xargs grep "port"
   ```
 - findでファイル検索してヒットしたファイルを削除する
   ```shell
   # ファイル名が数値且つ偶数ファイル名をfindして削除する（findはパス表記の為、正規表現の先頭に.*を付与）
-  find . -type f -regextype posix-basic -regex ".*[0-9]*[02468].txt" | xargs rm -rf
+  $ find . -type f -regextype posix-basic -regex ".*[0-9]*[02468].txt" | xargs rm -rf
   # ファイル名が数値且つ奇数ファイル名をfindして削除する（findはパス表記の為、正規表現の先頭に.*を付与）
-  find . -type f -regextype posix-basic -regex ".*[0-9]*[13579].txt" | xargs rm -rf
+  $ find . -type f -regextype posix-basic -regex ".*[0-9]*[13579].txt" | xargs rm -rf
   ```
 - ログアウトした後もコマンドを実行し続ける
   ```shell
   # commandを引数argsでバックグラウンド実行し、標準出力をnohup_out.logに、標準エラーをnohup_error.logに出力する
-  nohup {command} {args} > nohup_out.log 2> nohup_error.log &
+  $ nohup {command} {args} > nohup_out.log 2> nohup_error.log &
   ```
 - ディレクトリ内のファイル数をカウント
   ```shell
-  ls | wc -w
+  $ ls | wc -w
   ```
 
 ## コマンド備忘録
@@ -42,133 +42,143 @@
   - バージョンまで含めたインストール済みパッケージを確認<br>
     qオプションを付けるとRPMデータベースに対して検索する。
     ```shell
-    rpm -qa | grep xxx
+    $ rpm -qa | grep xxx
     ```
   - パッケージの単純名とバージョンとインストールの状態を確認
     ```shell
-    yum list [all/available/installed/updates] | grep xxx
+    $ yum list [all/available/installed/updates] | grep xxx
     ```
 - パッケージ情報
   - パッケージ内のファイル一覧を確認<br>
     qオプションを付けるとRPMデータベースに対して検索する。
     ```shell
-    rpm -ql [パッケージ名]
+    $ rpm -ql [パッケージ名]
     ```
   - パッケージの詳細表示<br>
     ```shell
-    yum info [パッケージ名※正式名称]
+    $ yum info [パッケージ名※正式名称]
     ```
   - パッケージ検索
     ```shell
-    yum search [パッケージ名※キーワードでOK]
+    $ yum search [パッケージ名※キーワードでOK]
     ```
 
 ### プロセス操作
 - バックグラウンド含め、実行中のすべてのプロセスを表示
   ```shell
-  ps aux
-  ps aux | grep プロセス名 # おすすめ
+  $ ps aux
+  $ ps aux | grep プロセス名 # おすすめ
   ```
 - プロセスツリー表示
   ```shell
-  pstree -ap
+  $ pstree -ap
   ```
 - すべてのサービスの状態を表示
   ```shell
-  service --status-all # CentOS7以降はsysctlを使うと思う
+  $ service --status-all # CentOS7以降はsysctlを使うと思う
   ```
 - 指定サービスの状態を表示
   ```shell
-  serice [サービス名] status # CentOS7以降はsysctlを使うと思う
+  $ serice [サービス名] status # CentOS7以降はsysctlを使うと思う
   ```
 - サービスのランレベルを一覧表示
   ```shell
-  chkconfig --list
+  $ chkconfig --list
   ```
 - ファイルを使っているプロセスを調べる
   ```shell
-  lsof /var/log/system.log # /var/log/system.logを開いているプロセスを調べる
+  $ lsof /var/log/system.log # /var/log/system.logを開いているプロセスを調べる
   ```
 - ファイルを使っているプロセスを調べる
   ```shell
-  lsof /var/log/system.log # /var/log/system.logを開いているプロセスを調べる
+  $ lsof /var/log/system.log # /var/log/system.logを開いているプロセスを調べる
   ```
 - ポートを使っているプロセスを調べる
   ```shell
-  lsof -i:80,443 # 80,443を開いているプロセスを調べる
+  $ lsof -i:80,443 # 80,443を開いているプロセスを調べる
   ```
 
 ### ネットワーク
 #### ポートの状態表示
 - 接続待ち状態のポートを表示
   ```shell
-  netstat -antu
-  netstat -ltup
+  $ netstat -antu
+  $ netstat -ltup
   ```
 - 通信が確立しているTCPポートの状態を表示
   ```shell
-  netstat -t
+  $ netstat -t
   ```
 - ポートの状態表示
   ```shell
-  iptables -L -n --line-number
+  $ iptables -L -n --line-number
   ```
 #### ポートの解放
 - 80ポート解放
   ```shell
-  iptables -I INPUT -p tcp -m tcp --dport 80 --syn -j ACCEPT
-  service iptables save # 設定保存後、
-  service iptables restart # リスタート
+  $ iptables -I INPUT -p tcp -m tcp --dport 80 --syn -j ACCEPT
+  $ service iptables save # 設定保存後、
+  $ service iptables restart # リスタート
   ```
 
 #### FireWall設定
 - 9000ポート/tcpを解放
   ```shell
   # 恒久設定する場合は「--permanent」オプションを付ける
-  firewall-cmd --zone=public --add-port=9000/tcp
+  $ firewall-cmd --zone=public --add-port=9000/tcp
   ```
 - ステータス確認
   ```
-  firewall-cmd --list-all
+  $ firewall-cmd --list-all
+  ```
+
+### パーティション
+- パーティションの確認
+  ```shell
+  $ lsblk
+  ```
+
+- パーティション操作（作成、削除、変更）
+  インタラクティブに操作していく。
+  ```
+  $ fdisk
   ```
 
 ### ディスク使用量の確認
 - ディスク全体の使用状況
   ```shell
-  df -h -H
+  $ df -h -H
   ```
 - ルートディレクトリの各ディレクトリのディスクの利用状況
   ```shell
-  du -sh /* | sort -n # 昇順
+  $ du -sh /* | sort -n # 昇順
   ```
 - /var以下の100M以上のファイルを表示
   ```shell
-  find /var -size +100M -exec ls -lh {} \;
+  $ find /var -size +100M -exec ls -lh {} \;
   ```
 
 ### ファイル表示・検索・操作
 - find（標準エラー捨てる）
   ```
-  find / -name {filename} 2>/dev/null
+  $ find / -name {filename} 2>/dev/null
   ```
 - ls（再帰とサイズ表示）
   ```
-  ls -ltr{R}{h} ⇒R:再帰的、h:サイズ単位表示
+  $ ls -ltr{R}{h} ⇒R:再帰的、h:サイズ単位表示
   ```
 
 ### ファイル・ディレクトリ操作
 - ディレクトリコピー１（コピー元属性維持）※-dpRで同じ効果
   ```shell
   # コピー元の所有者等の属性、パーミッション、ディレクトリ構造、シンボリックリンクなど、可能な限りコピー元の情報をそのままるコピーする
-  
-  cp -a [コピー元ディレクトリ] [コピー先ディレクトリ]
+  $ cp -a [コピー元ディレクトリ] [コピー先ディレクトリ]
   ```
 
 - ディレクトリコピー２（操作ユーザーの属性で新規作成）
   ```shell
   # コピー元の所有者等の属性、パーミッション、ディレクトリ構造、シンボリックリンクなど、可能な限りコピー元の情報をそのままるコピーする
-  
-  cp -r [コピー元ディレクトリ] [コピー先ディレクトリ]
+  $ cp -r [コピー元ディレクトリ] [コピー先ディレクトリ]
   ```
 
 ### 圧縮・解凍
