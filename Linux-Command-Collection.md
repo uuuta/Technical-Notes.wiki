@@ -210,17 +210,41 @@
   `ln -nfs [リンク元パス] [リンクの名前]`
 
 ### cURL
-- 簡単に使うなら
+- 簡単に使うなら  
   `curl -s http://xxx.xxx.xxx/abc`
-- httpsでアクセス先サーバ証明書の検証を行わない※(60)エラーを回避
+- httpsでアクセス先サーバ証明書の検証を行わない※(60)エラーを回避  
   `curl -k https://xxx.xxx.xxx/abc`
+- データを付与する
+```shell
+# GET
+$ curl -H 'Content-Type:application/x-www-form-urlencoded' -d "key1=value1" -d "key2=value2" -k --globoff "https://hostname_or_ip:port/path"
+
+# POST
+$ curl -v -k --globoff "https://hostname_or_ip:port/path" -X POST -d @payload/data.json -H 'Content-Type:application/json' -H 'header1: hvalue1' -H 'header2: hvalue2'
+```
+
 
 ### wget（http経由でファイルをダウンロードする）
   TODO
 
 ### netcat（netコマンド、ネットワーク診断に使える）
-netcatとは、TCPもしくはUDP接続などを利用して、コマンドラインからデータを送受信するためのツールです
+netcatとは、TCPもしくはUDP接続などを利用して、コマンドラインからデータを送受信するためのツール  
 https://qiita.com/yasuhiroki/items/d470829ab2e30ee6203f
+
+- netcat(ncコマンド) 簡易webserver
+```shell
+# 80をLitenして"Hello World"を返す
+$ while true; do ( echo "HTTP/1.0 200 Ok"; echo; echo "Hello World" ) | nc -l 80; [ $? != 0 ] && break; done
+
+# 証明書(server.crt)と秘密鍵(server.key)は別途して引数にパスを指定する
+$ nc --ssl-cert server.crt --ssl-key server.key -l 443 -vv
+$ while true; do ( echo "HTTP/1.1 200 OK"; echo;) | nc --ssl-cert server.crt --ssl-key server.key -l 443 -vv; [ $? != 0 ] && break; done
+```
+- netcat(ncコマンド) 簡易webクライアント
+```shell
+# 80へHTTP GET
+$ echo -en "GET / HTTP/1.1\n\n" | nc localhost 80
+```
 
 ### ファイル転送
 - scp<br>
