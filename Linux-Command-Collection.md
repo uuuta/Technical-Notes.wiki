@@ -224,6 +224,14 @@
   $ curl -v -k --globoff "https://hostname_or_ip:port/path" -X POST -d @payload/data.json -H 'Content- 
   Type:application/json' -H 'header1: hvalue1' -H 'header2: hvalue2'
   ```
+  ```shell
+  # 引数で指定
+  $ curl -d "{ \"key\": \"value\"}" -H "Content-Type: application/json" http://example.com
+  #ファイルから読み込む。
+  $ curl -d @your_file.json -H "Content-Type: application/json" http://example.com
+  # 標準入力から読み込むこともできる。
+  $ curl -d @- -H "Content-Type: application/json" http://example.com
+  ```
 
 ### wget（http経由でファイルをダウンロードする）
   TODO
