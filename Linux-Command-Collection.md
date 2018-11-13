@@ -217,6 +217,7 @@
 
 ### netcat（netコマンド、ネットワーク診断に使える）
 netcatとは、TCPもしくはUDP接続などを利用して、コマンドラインからデータを送受信するためのツールです
+https://qiita.com/yasuhiroki/items/d470829ab2e30ee6203f
 
 ### ファイル転送
 - scp<br>
