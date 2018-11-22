@@ -35,6 +35,11 @@
   ```shell
   $ ls | wc -w
   ```
+- Base64でコード
+  ```
+  echo 'bnNvOnBhc3N3b3Jk' | base64 --decode; echo
+  ```
+
 
 ## コマンド備忘録
 ### パッケージ管理
