@@ -477,7 +477,7 @@ $ openssl x509 -req -in server.csr -signkey server.key -out server.crt -days 365
 subjectAltName=@alt_names
 [alt_names]
 DNS.1=localhost
-IP.1=10.5.85.231
+IP.1=192.169.1.0
 IP.2=127.0.0.1")
 ```
 
