@@ -37,7 +37,12 @@
   ```
 - Base64でコード
   ```
-  echo 'bnNvOnBhc3N3b3Jk' | base64 --decode; echo
+  $ echo 'bnNvOnBhc3N3b3Jk' | base64 --decode; echo
+  ```
+- pythonでHTTP(s) Get（REQUESTS_CA_BUNDLEは証明書を指定する環境変数）  
+  ```
+  $ REQUESTS_CA_BUNDLE=server.crt python -c 'import requests; headers = {"Content-Type": "application/json"}; requests.get("https://xx.xx.xx.xx:xxxx/",headers=headers)'
+  $ python -c 'import requests; headers = {"Content-Type": "application/json"}; requests.get("http://xx.xx.xx.xx:xxxx/",headers=headers)'
   ```
 
 
@@ -215,10 +220,14 @@
   `ln -nfs [リンク元パス] [リンクの名前]`
 
 ### cURL
-- 簡単に使うなら  
+- 簡単に使うなら（-sは進捗を表示しない）  
   `curl -s http://xxx.xxx.xxx/abc`
+- 詳細を表示  
+  `curl -v http://xxx.xxx.xxx/abc`
 - httpsでアクセス先サーバ証明書の検証を行わない※(60)エラーを回避  
   `curl -k https://xxx.xxx.xxx/abc`
+- httpsで証明書（一つのファイルに複数の証明書がバンドルすることもできる）を指定する  
+  `curl --cacert server.crt https://xxx.xxx.xxx/abc`
 - データを付与する
   ```shell
   # GET
