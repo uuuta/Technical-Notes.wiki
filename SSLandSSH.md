@@ -435,3 +435,55 @@ SSLは任意のプロトコルをトンネリングできるが（HTTP over SSL�
 ## コマンド指定
   `scp -i xxx.pem ~/.ssh/[ファイル名].pub ec2-user@[ホスト名]:/home/ec2-user/`
 
+## 自己署名証明書（オレオレ証明書）作成手順
+以下の手順では**自己認証局**は使っていない。
+
+#### サーバー秘密鍵作成
+```
+$ openssl genrsa 2048 > server.key
+```
+
+#### 証明書要求作成
+Common Nameを正しく設定しないとSSLクライアント側でエラーになる。
+```
+$ openssl req -new -key server.key > server.csr
+You are about to be asked to enter information that will be incorporated
+into your certificate request.
+What you are about to enter is what is called a Distinguished Name or a DN.
+There are quite a few fields but you can leave some blank
+For some fields there will be a default value,
+If you enter '.', the field will be left blank.
+-----
+Country Name (2 letter code) [XX]:JP★任意
+State or Province Name (full name) []:Tokyo★任意
+Locality Name (eg, city) [Default City]:Minato-ku★任意
+Organization Name (eg, company) [Default Company Ltd]:★任意 MyCompany
+Organizational Unit Name (eg, section) []:★任意 MyCompany
+Common Name (eg, your name or your server's hostname) []:192.168.1.1★DNS名 or IP
+Email Address []:
+
+Please enter the following 'extra' attributes
+to be sent with your certificate request
+A challenge password []:★Skip Enter
+An optional company name []:★Skip Enter
+```
+
+#### 自己署名
+Common Nameが将来depulicateになるとのことで、subjectAltNameの設定をする必要がある。
+クライアントによって、エラー、ワーニング等、扱いのレベルが違うので、設定しておくと安心。
+```
+$ openssl x509 -req -in server.csr -signkey server.key -out server.crt -days 365 -extensions SAN -extfile <(printf "
+[SAN]
+subjectAltName=@alt_names
+[alt_names]
+DNS.1=localhost
+IP.1=10.5.85.231
+IP.2=127.0.0.1")
+```
+
+#### 証明書の内容を確認
+```
+openssl x509 -in server.crt -text -noout
+```
+
+
