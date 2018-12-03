@@ -3,6 +3,10 @@
   ```shell
   $ echo '{"key1": "value1", "key2": {"key3": "value3"}}' | python -m json.tool
   ```
+- JSON文字列コンパクト化
+  ```shell
+  $ python -c 'import json; f = open("hssonly-cch-extension.json");j = json.load(f); print(json.dumps(j));'
+  ```
 - コマンド一覧表示（Bashで使える）  
   ```shell
   $ for x in ${PATH//:/ }; do ls -1 $x; done | sort | uniq
