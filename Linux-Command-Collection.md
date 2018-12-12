@@ -5,7 +5,7 @@
   ```
 - JSON文字列コンパクト化
   ```shell
-  $ python -c 'import json; f = open("hssonly-cch-extension.json");j = json.load(f); print(json.dumps(j));'
+  $ python -c 'import json; f = open("long_strings.json");j = json.load(f); print(json.dumps(j));'
   ```
 - コマンド一覧表示（Bashで使える）  
   ```shell
