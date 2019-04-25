@@ -439,6 +439,24 @@ gpasswd -a hoge sudo
 | Ctrl + z | 処理を一時停止 fg(foreground)で再開 |
 
 
+## User and Group
+忘れるけど、よく使うものまとめ
+
+### 確認系
+```
+cat /etc/passwd
+cat /etc/group
+groups <username>
+```
+
+### 設定系
+```
+useradd <user>
+groupadd <ncsadmin>
+gpasswd -a <user> <group>
+```
+
+
 ## .bash_profileと.bashrc
 ### 概要
 ユーザがLinuxにログインすると、ホームディレクトリにある.bash_profileと.bashrcが実行されるようになっている。<br>
