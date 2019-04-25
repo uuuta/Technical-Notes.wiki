@@ -452,7 +452,7 @@ groups <username>
 ### 設定系
 ```
 useradd <user>
-groupadd <ncsadmin>
+groupadd <group>
 gpasswd -a <user> <group>
 ```
 
