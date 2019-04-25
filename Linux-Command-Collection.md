@@ -446,7 +446,7 @@ gpasswd -a hoge sudo
 ```
 cat /etc/passwd
 cat /etc/group
-groups <username>
+groups <username 省略はログインユーザー>
 ```
 
 ### 設定系
@@ -454,6 +454,11 @@ groups <username>
 useradd <user>
 groupadd <group>
 gpasswd -a <user> <group>
+```
+
+### sudo
+```
+usermod -aG wheel sampleuser
 ```
 
 
