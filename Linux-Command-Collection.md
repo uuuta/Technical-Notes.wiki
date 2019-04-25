@@ -454,6 +454,7 @@ groups <username 省略はログインユーザー>
 useradd <user>
 groupadd <group>
 gpasswd -a <user> <group>
+usermod -aG <group> <user> # gpasswdと同じ
 ```
 
 ### sudo
