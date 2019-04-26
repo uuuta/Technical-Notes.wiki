@@ -19,6 +19,10 @@
   # 「DBデータをダンプしつつ転送」みたいな
   $ dump hogedb | ssh@host " cat > /tmp/dumpfile.txt"
   ```
+- 特定のファイルを除いてgrepする
+  ```
+  grep -r 'hoge' ./ --exclude-dir=.git
+  ```
 - findでファイル検索してヒットしたファイルからgrepする（Permission Denyを非表示）
   ```shell
   $ find . -type f -name "*.xml" 2>/dev/null | xargs grep "port"
