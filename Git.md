@@ -45,6 +45,12 @@ git checkout -b develop   # -bでdevelopブランチをローカルに作成し�
 git branch -m [old-branch-name] [new-branch-name]
 ```
 
+### 〇ローカルのブランチを削除する
+```git
+git branch --delete [branch-name] # HEAD にマージしたブランチを削除する
+git branch -D [branch-name] # HEAD にマージしたかどうかを問わずにブランチを削除する
+```
+
 ### 〇前回のコミットと合わせて再コミット
 ```git
 git commit --amend
