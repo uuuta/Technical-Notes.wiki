@@ -211,7 +211,7 @@ HEAD^ - HEAD - INDEX - WorkingTree
 ```
 
 ## マージについて
-### --no-ffでmergeしよう
+### 〇--no-ffでmergeしよう
 以下のメリットがあるので、mainブランチ（master/develop）へマージする際は、fast-forword できる場合でも、mergeコミットを作成する方が良い。
 
 - mergeコミットのdiffを見るだけでそのブランチで行われた作業を見ることができる
@@ -232,10 +232,10 @@ git log --graph
 
 # Git管理対象外にする方法
 
-## チームで設定を共有して良い場合（共通的な設定）
+## 〇チームで設定を共有して良い場合（共通的な設定）
 .gitignoreに記載すれば良さそう。
 
-## 個別の設定
+## 〇個別の設定
 
 .git/info/excludeに無視したいファイルを追記する
 
@@ -255,14 +255,14 @@ local > global > systemで優先される。
 
 
 ## 場所
-### local
+### 〇local
 対象リポジトリ内の `.git/config`
 
-### global
+### 〇global
 ログインユーザのHOMEディレクトリ配下の .gitconfig  
 つまり、`C:¥Users¥[user]¥.gitconfig`
 
-### system
+### 〇system
 git for windowsの場合、以下。  
 `C:¥Program Files¥Git¥mingw64¥etc¥gitconfig`
 
