@@ -210,6 +210,13 @@ git difftool -d HEAD^..HEAD
 HEAD^ - HEAD - INDEX - WorkingTree
 ```
 
+## ログの確認
+### コミットログをグラフィックに表示 
+```
+git log --graph
+```
+
+
 # Git管理対象外にする方法
 
 ## チームで設定を共有して良い場合（共通的な設定）
