@@ -212,11 +212,11 @@ HEAD^ - HEAD - INDEX - WorkingTree
 
 ## マージについて
 ### 〇--no-ffでmergeしよう
-以下のメリットがあるので、mainブランチ（master/develop）へマージする際は、fast-forword できる場合でも、mergeコミットを作成する方が良い。
+以下のメリットがあるので、メインブランチ（master/develop）へマージする際は、fast-forword できる場合でも、mergeコミットを作成する方が良い。
 
 - mergeコミットのdiffを見るだけでそのブランチで行われた作業を見ることができる
 - mergeコミットを取り消すことでmerge作業自体をなかったことにできる
-- topicブランチをmainブランチにマージしたことがわかりやすい（treeで見やすい）
+- サポートブランチをメインブランチにマージしたことがわかりやすい（treeで見やすい）
 
 ```git
 $ git merge --no-ff topic
