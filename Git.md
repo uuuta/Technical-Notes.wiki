@@ -76,16 +76,16 @@ git checkout HEAD [filename]
 ### 〇developの変更内容を取り込む（マージ）
 ```git
 // developをtarget-local-branchに取り込む
-git fetch origin develop           # developを最新化
+git fetch origin/develop           # developを最新化
 git checkout [target-local-branch] #
-git merge origin develop           # developの変更内容をtarget-local-branchにマージ
+git merge origin/develop           # developの変更内容をtarget-local-branchにマージ
 ```
 
 ### 〇developの変更内容を取り込む（リベース）
 ```git
 // developをfetchして最新化後に、origin/developをベースにリベース
 git checkout [target-local-branch] #
-git pull --rebase origin develop   # fetch & rebase 
+git pull --rebase origin/develop   # fetch & rebase 
 ```
 
 ### 〇git mergeする前にコンフリクトを確認する（dry-run）
