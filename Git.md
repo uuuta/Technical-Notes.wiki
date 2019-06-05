@@ -85,7 +85,7 @@ git merge origin/develop           # developの変更内容をtarget-local-branc
 ```git
 // developをfetchして最新化後に、origin/developをベースにリベース
 git checkout [target-local-branch] #
-git pull --rebase origin/develop   # fetch & rebase 
+git pull --rebase origin develop   # fetch & rebase 
 ```
 
 ### 〇git mergeする前にコンフリクトを確認する（dry-run）
