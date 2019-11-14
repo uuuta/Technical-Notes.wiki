@@ -52,7 +52,11 @@
   $ REQUESTS_CA_BUNDLE=server.crt python -c 'import requests; headers = {"Content-Type": "application/json"}; requests.get("https://xx.xx.xx.xx:xxxx/",headers=headers)'
   $ python -c 'import requests; headers = {"Content-Type": "application/json"}; requests.get("http://xx.xx.xx.xx:xxxx/",headers=headers)'
   ```
-
+- パーミッションを一括変更
+  ```
+  $ find dirpath -type d -exec chmod 775 {} +
+  $ find dirpath -type f -exec chmod 664 {} +
+  ```
 
 ## コマンド備忘録
 ### パッケージ管理
