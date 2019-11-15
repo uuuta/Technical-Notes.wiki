@@ -33,6 +33,8 @@
   $ find . -type f -regextype posix-basic -regex ".*[0-9]*[02468].txt" | xargs rm -rf
   # ファイル名が数値且つ奇数ファイル名をfindして削除する（findはパス表記の為、正規表現の先頭に.*を付与）
   $ find . -type f -regextype posix-basic -regex ".*[0-9]*[13579].txt" | xargs rm -rf
+  # mdファイルを削除
+  $ find . -type f -name "*.md" | xargs rm -rf
   ```
 - ログアウトした後もコマンドを実行し続ける
   ```shell
