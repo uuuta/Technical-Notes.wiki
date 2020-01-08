@@ -132,8 +132,12 @@ patch -p1 < xxxx.patch             # パッチを適用
 git log --graph --oneline
 # 2. rebaseを開始
 git rebase -i HEAD~3 # 例では3つ前までを対象にrebase
-# 3. viが起動して、コミットを編集する画面になるので、編集（大体はsquashで良い）して wq で保存する
+# 3. viが起動して、コミットを編集する画面になるので、編集（大体はsquashで良い）して wq で保存する（コミットされる）
 # ※コメントを空にするとrebaseをキャンセルできる
+# 4. gitのログを確認
+git log --graph --oneline
+# 5. 必要なら既存のリモートブランチを更新（コミットハッシュが変わるのでforce指定が必要）
+git push -f [branch]
 ```
 #### 良く使うオプション
 - squash(s): commit内容を一つ前のcommitに統合、コメントの編集ができて、編集後に統合される
