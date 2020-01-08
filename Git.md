@@ -73,6 +73,12 @@ git reset --hard HEAD
 git checkout HEAD [filename]
 ```
 
+### 〇ローカルブランチをリモートブランチで上書きする（ローカルブランチの状態が良く分からなくなった時など）
+```git
+$ git fetch origin
+$ git reset --hard origin/develop # developには上書き元のリモートブランチを指定
+```
+
 ### 〇developの変更内容を取り込む（マージ）
 ```git
 // developをtarget-local-branchに取り込む
@@ -120,7 +126,23 @@ patch --dry-run -p1 < xxxx.patch   # 実行結果を確認 p1はディレクト�
 patch -p1 < xxxx.patch             # パッチを適用
 ```
 
-### 〇TODO squashとrebaseを追記
+### 〇コミットをまとめる(git rebase -i)
+```git
+# 1. gitのログを確認してまとめる対象のコミットを確認
+git log --graph --oneline
+# 2. rebaseを開始
+git rebase -i HEAD~3 # 例では3つ前までを対象にrebase
+# 3. viが起動して、コミットを編集する画面になるので、編集（大体はsquashで良い）して wq で保存する
+# ※コメントを空にするとrebaseをキャンセルできる
+```
+#### 良く使うオプション
+- squash(s): commit内容を一つ前のcommitに統合、コメントの編集ができて、編集後に統合される
+- fixup(f): commit内容を一つ前のcommitに統合、コメントの編集できずに統合される
+- reword(r): commitはそのまま残る、コメントを編集できる
+
+### 〇過去のコミットメッセージを変更
+git rebase -i で 対象コミットに対してrewordを指定する
+
 
 ## リモート
 ### 〇ローカルブランチとリモートブランチの紐付け設定
