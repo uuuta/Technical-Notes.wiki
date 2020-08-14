@@ -260,7 +260,18 @@
   # 標準入力から読み込むこともできる。
   $ curl -d @- -H "Content-Type: application/json" http://example.com
   ```
-
+  ```shell
+  # 標準入力から読み込む例
+  curl -v 'http://xx.xx.xx.xx/api/yyy' -X POST -H 'Content-Type: application/json' -d @- <<EOF
+  {
+      "id": 1,
+      "name": "name",
+      "additional_info": {
+          "tag": "abc"
+      }
+  }
+  EOF
+  ```
 ### wget（http経由でファイルをダウンロードする）
   TODO
 
