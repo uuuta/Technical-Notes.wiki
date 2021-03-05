@@ -59,6 +59,10 @@
   $ find dirpath -type d -exec chmod 775 {} +
   $ find dirpath -type f -exec chmod 664 {} +
   ```
+- バックグラウンド起動
+  ```
+  nohup yourcommand  >> output.log 2>&1 &
+  ```
 
 ## コマンド備忘録
 ### パッケージ管理
