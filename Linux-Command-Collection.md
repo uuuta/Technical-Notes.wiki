@@ -61,7 +61,7 @@
   ```
 - バックグラウンド起動
   ```
-  nohup yourcommand  >> output.log 2>&1 &
+  $ nohup yourcommand  >> output.log 2>&1 &
   ```
 
 ## コマンド備忘録
